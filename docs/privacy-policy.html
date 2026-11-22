@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — FixIt Air</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0284c7;
+      --border: #e2e8f0;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f172a;
+        --card: #1e293b;
+        --text: #f1f5f9;
+        --muted: #94a3b8;
+        --accent: #38bdf8;
+        --border: #334155;
+      }
+    }
+    body {
+      margin: 0;
+      padding: 24px 16px 48px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px 28px;
+    }
+    h1 {
+      margin-top: 0;
+      font-size: 1.9rem;
+      line-height: 1.25;
+    }
+    h2 {
+      margin-top: 28px;
+      font-size: 1.2rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+    }
+    p, li {
+      color: var(--text);
+    }
+    .meta {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 20px;
+    }
+    .callout {
+      background: rgba(2, 132, 199, 0.1);
+      border-left: 4px solid var(--accent);
+      padding: 14px 16px;
+      border-radius: 8px;
+      margin: 18px 0;
+    }
+    ul {
+      padding-left: 20px;
+    }
+    li {
+      margin-bottom: 8px;
+    }
+    a {
+      color: var(--accent);
+    }
+    footer {
+      margin-top: 32px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Privacy Policy for FixIt Air</h1>
+    <p class="meta"><strong>Developer:</strong> Imagination Labs &nbsp;|&nbsp; <strong>Effective Date:</strong> November 22, 2026</p>
+
+    <div class="callout">
+      <strong>Short version:</strong> FixIt Air works <strong>100% offline on your device</strong>. The app does not even request Internet access. We do not collect, store on external servers, sell, or share any personal data, notification contents, or usage analytics.
+    </div>
+
+    <h2>1. Information We Collect</h2>
+    <p>
+      FixIt Air does <strong>not</strong> collect or transmit any personal information. The app contains no ads, no analytics trackers, no cloud accounts, and no network permissions.
+    </p>
+    <p>
+      All configuration data you create inside the app—including your selected Fitbit Air Bluetooth address, app-to-vibration alert mappings, Quiet Hours schedules, and alarms or quick nap timers—is stored strictly in a local database on your Android device.
+    </p>
+
+    <h2>2. How Android Permissions Are Used</h2>
+    <p>FixIt Air requests only the on-device permissions needed to deliver wrist vibration alerts and alarms:</p>
+    <ul>
+      <li>
+        <strong>Notification Access (Notification Listener):</strong> Used strictly on-device to identify <em>which app</em> posted a notification (its Android package name) so FixIt Air can trigger your chosen vibration pattern. FixIt Air <strong>never reads, logs, stores, or transmits</strong> notification titles, message text, sender names, or attachments.
+      </li>
+      <li>
+        <strong>Installed Apps List (Launcher Apps Query):</strong> Used solely on-device to populate the "Choose Installed App" picker when you create a custom vibration rule. Your installed app list never leaves your phone.
+      </li>
+      <li>
+        <strong>Bluetooth / Nearby Devices (and Location on Android 11 and lower):</strong> Used solely to discover and communicate directly over Bluetooth Low Energy (BLE) with your paired Fitbit Air wearable. On Android 12+, Bluetooth scanning is declared with <code>neverForLocation</code>. FixIt Air never accesses GPS or tracks your physical location.
+      </li>
+      <li>
+        <strong>Alarms &amp; Reminders, Notifications, Vibration, Wake Lock, Boot Completed, and Foreground Service:</strong> Used solely to fire user-scheduled wake-up alarms and Quick Nap timers on time, pulse your Fitbit Air continuously until dismissed, ring your phone as an optional fallback if the band is unreachable, display Dismiss/Snooze controls on your lock screen, and reschedule your alarms after a device restart or timezone change.
+      </li>
+    </ul>
+
+    <h2>3. Data Sharing and Third Parties</h2>
+    <p>
+      FixIt Air does not share any data with third parties, advertisers, or external services. Because the app does not request the <code>INTERNET</code> permission, it is technically incapable of sending data off your device.
+    </p>
+
+    <h2>4. Data Retention and Deletion</h2>
+    <p>
+      All settings and schedules remain exclusively on your device. You can delete individual alert patterns, quiet hours rules, or alarms inside the app at any time, or remove all locally stored data by clearing the app's storage in Android Settings or uninstalling FixIt Air.
+    </p>
+
+    <h2>5. Children's Privacy</h2>
+    <p>
+      FixIt Air does not knowingly collect any personal information from anyone, including children under the age of 13.
+    </p>
+
+    <h2>6. Unofficial Companion Disclaimer</h2>
+    <p>
+      FixIt Air is an independent, unofficial companion utility developed by Imagination Labs. It is not affiliated with, endorsed by, or sponsored by Fitbit or Google LLC. All product and company names are trademarks or registered trademarks of their respective holders.
+    </p>
+
+    <h2>7. Changes to This Policy</h2>
+    <p>
+      If future versions of FixIt Air change how permissions or data are handled, this Privacy Policy will be updated and the effective date at the top of this page will reflect the change.
+    </p>
+
+    <h2>8. Contact</h2>
+    <p>
+      If you have questions about this Privacy Policy or FixIt Air, please open an issue on our GitHub repository or contact the developer at
+      <a href="mailto:Tmeekins8@gmail.com">Tmeekins8@gmail.com</a>.
+    </p>
+
+    <footer>
+      &copy; 2026 Imagination Labs &bull; FixIt Air
+    </footer>
+  </main>
+</body>
+</html>

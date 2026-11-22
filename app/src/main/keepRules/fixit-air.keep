@@ -1,0 +1,15 @@
+# FixIt Air release R8 optimization rules
+
+# Strip verbose and debug logs from release builds (keep Log.w / Log.e for diagnostics)
+-assumenosideeffects class android.util.Log {
+    public static int v(...);
+    public static int d(...);
+}
+
+# BouncyCastle bcprov/bctls optional JVM-only references not present on Android
+-dontwarn javax.naming.**
+-dontwarn java.lang.management.**
+-dontwarn java.awt.**
+-dontwarn org.bouncycastle.jsse.**
+-dontwarn org.bouncycastle.jce.provider.**
+-dontwarn org.bouncycastle.pqc.**

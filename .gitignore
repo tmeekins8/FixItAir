@@ -1,0 +1,23 @@
+*.iml
+.gradle
+/local.properties
+local.properties
+.idea/
+.kotlin/
+.agent/
+.DS_Store
+/build
+app/build
+/captures
+.externalNativeBuild
+.cxx
+
+# Release signing keys & credentials (NEVER commit!)
+*.jks
+*.keystore
+*.p12
+*.pem
+keystore.properties
+signing.properties
+google-services.json
+app/release/

@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Subtle drop shadow behind wearable body -->
+    <path
+        android:fillColor="#2E000000"
+        android:pathData="M51,37 L57,37 C62.52,37 67,41.48 67,47 L67,65 C67,70.52 62.52,75 57,75 L51,75 C45.48,75 41,70.52 41,65 L41,47 C41,41.48 45.48,37 51,37 Z" />
+
+    <!-- Top wearable band strap -->
+    <path
+        android:fillColor="#B8EBF2"
+        android:pathData="M49,29 L59,29 C60.1,29 61,29.9 61,31 L61,36 L47,36 L47,31 C47,29.9 47.9,29 49,29 Z" />
+
+    <!-- Bottom wearable band strap -->
+    <path
+        android:fillColor="#B8EBF2"
+        android:pathData="M47,72 L61,72 L61,77 C61,78.1 60.1,79 59,79 L49,79 C47.9,79 47,78.1 47,77 Z" />
+
+    <!-- Center wearable capsule body -->
+    <path android:pathData="M50,35 L58,35 C62.97,35 67,39.03 67,44 L67,64 C67,68.97 62.97,73 58,73 L50,73 C45.03,73 41,68.97 41,64 L41,44 C41,39.03 45.03,35 50,35 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endX="67"
+                android:endY="73"
+                android:startX="41"
+                android:startY="35"
+                android:type="linear">
+                <item
+                    android:color="#FFFFFF"
+                    android:offset="0.0" />
+                <item
+                    android:color="#E0F7FA"
+                    android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Haptic / vibration pulse waveform inside the wearable face -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M45,54 L49.2,54 L51.8,45.5 L55.4,62.5 L58.4,50 L60.6,54 L63,54"
+        android:strokeWidth="3.0"
+        android:strokeColor="#0B3B5B"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+
+    <!-- Left inner air / vibration wave arc -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M35.5,45.5 A12,12 0 0,0 35.5,62.5"
+        android:strokeWidth="3.2"
+        android:strokeColor="#FFFFFF"
+        android:strokeLineCap="round" />
+
+    <!-- Left outer air / vibration wave arc -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M30,40.5 A19,19 0 0,0 30,67.5"
+        android:strokeWidth="2.8"
+        android:strokeColor="#99F6FF"
+        android:strokeLineCap="round" />
+
+    <!-- Right inner air / vibration wave arc -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M72.5,45.5 A12,12 0 0,1 72.5,62.5"
+        android:strokeWidth="3.2"
+        android:strokeColor="#FFFFFF"
+        android:strokeLineCap="round" />
+
+    <!-- Right outer air / vibration wave arc -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M78,40.5 A19,19 0 0,1 78,67.5"
+        android:strokeWidth="2.8"
+        android:strokeColor="#99F6FF"
+        android:strokeLineCap="round" />
+</vector>

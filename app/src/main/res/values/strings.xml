@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">FixIt Air</string>
+    <string name="notification_service_label">Fitbit Air Notification Listener</string>
+    <string name="notification_service_description">Intercepts notifications to send vibration alerts to Fitbit Air device.</string>
+</resources>
