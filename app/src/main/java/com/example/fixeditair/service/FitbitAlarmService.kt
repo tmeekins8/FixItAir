@@ -53,9 +53,9 @@ class FitbitAlarmService : Service() {
         private const val AUTO_STOP_TIMEOUT_MS = 5 * 60_000L
         private const val FITBIT_CONNECT_FALLBACK_WATCHDOG_MS = 15_000L
 
-        const val ACTION_START_ALARM = "com.example.fixeditair.action.START_ALARM"
-        const val ACTION_DISMISS_ALARM = "com.example.fixeditair.action.DISMISS_ALARM"
-        const val ACTION_SNOOZE_ALARM = "com.example.fixeditair.action.SNOOZE_ALARM"
+        const val ACTION_START_ALARM = "com.imaginationlabs.fixitair.action.START_ALARM"
+        const val ACTION_DISMISS_ALARM = "com.imaginationlabs.fixitair.action.DISMISS_ALARM"
+        const val ACTION_SNOOZE_ALARM = "com.imaginationlabs.fixitair.action.SNOOZE_ALARM"
 
         fun buildStartIntent(
             context: Context,
