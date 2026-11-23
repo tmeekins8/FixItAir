@@ -43,7 +43,7 @@ open class BleGattManager(context: Context?) {
         private const val TAG = "BleGattManager"
 
         private const val GATT_CONNECT_TIMEOUT_MS = 8_000L
-        private const val GATT_MTU_TIMEOUT_MS = 1_200L
+        private const val GATT_MTU_TIMEOUT_MS = 500L
         private const val GATT_DESCRIPTOR_TIMEOUT_MS = 4_000L
         private const val GATT_WRITE_TIMEOUT_MS = 2_000L
         private const val REQUESTED_ATT_MTU = 247
@@ -367,6 +367,10 @@ open class BleGattManager(context: Context?) {
                         connectedDeviceAddress = gatt?.device?.address
                         cachedTrackerChars = null
                         negotiatedFragmentSize = GattlinkSession.DEFAULT_MAX_FRAGMENT_SIZE
+                        try {
+                            gatt?.requestConnectionPriority(BluetoothGatt.CONNECTION_PRIORITY_HIGH)
+                        } catch (_: Exception) {
+                        }
                         if (gatt?.discoverServices() != true) {
                             completeConnect(false)
                         }
@@ -607,6 +611,13 @@ open class BleGattManager(context: Context?) {
                 )
 
             try {
+                // 0. Request high BLE connection priority up front so MTU, CCCD, Gattlink, and
+                //    both DTLS handshakes run at ~11-15ms intervals instead of low-power intervals.
+                try {
+                    gatt.requestConnectionPriority(BluetoothGatt.CONNECTION_PRIORITY_HIGH)
+                } catch (_: Exception) {
+                }
+
                 // 1. Request a larger ATT MTU so DTLS flights use fewer BLE packets
                 val fragmentSize = requestAttMtu(gatt)
 
@@ -614,12 +625,6 @@ open class BleGattManager(context: Context?) {
                 //    immediately sees any active Google Health traffic on ABBAFF02
                 val client = FitbitGoldenGateClient(
                     sendTxPacket = { packet -> writeCharacteristicAwaitingCallback(gatt, tracker.tx, packet) },
-                    onDtlsEstablished = {
-                        try {
-                            gatt.requestConnectionPriority(BluetoothGatt.CONNECTION_PRIORITY_HIGH)
-                        } catch (_: Exception) {
-                        }
-                    },
                     log = { msg -> Log.d(TAG, "[FitbitAir] $msg") },
                     maxFragmentSize = fragmentSize
                 )
@@ -644,7 +649,7 @@ open class BleGattManager(context: Context?) {
                 } catch (_: Exception) {
                 }
                 try {
-                    gatt.requestConnectionPriority(BluetoothGatt.CONNECTION_PRIORITY_LOW_POWER)
+                    gatt.requestConnectionPriority(BluetoothGatt.CONNECTION_PRIORITY_BALANCED)
                 } catch (_: Exception) {
                 }
 
@@ -696,15 +701,13 @@ open class BleGattManager(context: Context?) {
                 )
 
             try {
+                try {
+                    gatt.requestConnectionPriority(BluetoothGatt.CONNECTION_PRIORITY_HIGH)
+                } catch (_: Exception) {
+                }
                 val fragmentSize = requestAttMtu(gatt)
                 val client = FitbitGoldenGateClient(
                     sendTxPacket = { packet -> writeCharacteristicAwaitingCallback(gatt, tracker.tx, packet) },
-                    onDtlsEstablished = {
-                        try {
-                            gatt.requestConnectionPriority(BluetoothGatt.CONNECTION_PRIORITY_HIGH)
-                        } catch (_: Exception) {
-                        }
-                    },
                     log = { msg -> Log.d(TAG, "[FitbitAirAlarm] $msg") },
                     maxFragmentSize = fragmentSize
                 )
@@ -730,7 +733,7 @@ open class BleGattManager(context: Context?) {
                 } catch (_: Exception) {
                 }
                 try {
-                    gatt.requestConnectionPriority(BluetoothGatt.CONNECTION_PRIORITY_LOW_POWER)
+                    gatt.requestConnectionPriority(BluetoothGatt.CONNECTION_PRIORITY_BALANCED)
                 } catch (_: Exception) {
                 }
                 disconnectInternal()

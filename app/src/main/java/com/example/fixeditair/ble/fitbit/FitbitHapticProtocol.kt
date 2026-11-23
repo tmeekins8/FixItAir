@@ -351,7 +351,7 @@ class ChannelActivityMonitor(
     private val activeBytesThreshold: Int = DEFAULT_ACTIVE_BYTES_THRESHOLD
 ) {
     companion object {
-        const val DEFAULT_PASSIVE_OBSERVE_MS = 700L
+        const val DEFAULT_PASSIVE_OBSERVE_MS = 250L
         const val DEFAULT_QUIET_WINDOW_MS = 1_200L
         const val DEFAULT_MAX_HOLD_MS = 10_000L
         const val DEFAULT_ACTIVE_BYTES_THRESHOLD = 400
