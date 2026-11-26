@@ -5,6 +5,7 @@ local.properties
 .idea/
 .kotlin/
 .agent/
+.scratch/
 .DS_Store
 /build
 app/build
