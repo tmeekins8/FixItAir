@@ -25,7 +25,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.imaginationlabs.fixitair"
+        applicationId = "com.imaginationlabs.fixeditair"
         minSdk = 24
         targetSdk = 37
         versionCode = 1
