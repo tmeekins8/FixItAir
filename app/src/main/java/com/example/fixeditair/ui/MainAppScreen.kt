@@ -105,12 +105,13 @@ fun MainAppContent(
     onDismissActiveAlarm: () -> Unit,
     onSnoozeActiveAlarm: () -> Unit,
     onClearSnackbarMessage: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    initialRoute: AppRoute = AppRoute.Dashboard
 ) {
     val windowAdaptiveInfo = currentWindowAdaptiveInfo()
     val isExpandedWidth = windowAdaptiveInfo.windowSizeClass.windowWidthSizeClass != WindowWidthSizeClass.COMPACT
 
-    var currentRouteId by rememberSaveable { mutableStateOf(AppRoute.Dashboard.routeId) }
+    var currentRouteId by rememberSaveable { mutableStateOf(initialRoute.routeId) }
     val currentRoute = AppRoute.fromRouteId(currentRouteId)
     val snackbarHostState = remember { SnackbarHostState() }
     val latestOnClearSnackbar by rememberUpdatedState(onClearSnackbarMessage)
@@ -524,28 +525,91 @@ fun MainAppScreen(
     )
 }
 
-@Preview(showBackground = true)
+private fun samplePlayStoreUiState(): MainUiState = MainUiState(
+    masterToggleEnabled = true,
+    hasBluetoothPermissions = true,
+    hasPostNotificationsPermission = true,
+    canScheduleExactAlarms = true,
+    isIgnoringBatteryOptimizations = true,
+    isNotificationListenerGranted = true,
+    targetDeviceName = "Fitbit Air",
+    targetDeviceAddress = "AA:BB:CC:DD:EE:FF",
+    connectionState = BleConnectionState.ConnectedViaSystem,
+    alertPatterns = listOf(
+        AlertPattern(
+            id = 1,
+            packageName = "com.google.android.apps.messaging",
+            appName = "Messages",
+            patternName = "Double Pulse",
+            vibrationBytesHex = "010A05",
+            isEnabled = true
+        ),
+        AlertPattern(
+            id = 2,
+            packageName = "com.google.android.gm",
+            appName = "Gmail",
+            patternName = "Triple Pulse",
+            vibrationBytesHex = "011400",
+            isEnabled = true
+        ),
+        AlertPattern(
+            id = 3,
+            packageName = "com.google.android.calendar",
+            appName = "Calendar",
+            patternName = "Single Tap",
+            vibrationBytesHex = "010500",
+            isEnabled = true
+        ),
+        AlertPattern(
+            id = 4,
+            packageName = "*",
+            appName = "All Other Apps (Default)",
+            patternName = "Single Tap",
+            vibrationBytesHex = "010500",
+            isEnabled = true
+        )
+    ),
+    quietHoursRules = listOf(
+        QuietHoursRule(id = 1, startTimeMinutes = 22 * 60, endTimeMinutes = 7 * 60, isEnabled = true),
+        QuietHoursRule(id = 2, startTimeMinutes = 12 * 60, endTimeMinutes = 13 * 60, isEnabled = false)
+    ),
+    alarmRules = listOf(
+        AlarmRule(
+            id = 1,
+            label = "Morning Wake-Up",
+            timeMinutes = 6 * 60 + 30,
+            daysOfWeekMask = com.example.fixeditair.service.AlarmTimeCalculator.DAYS_WEEKDAYS,
+            snoozeMinutes = 5,
+            fallbackToPhone = true,
+            isEnabled = true
+        ),
+        AlarmRule(
+            id = 2,
+            label = "Weekend Sleep-In",
+            timeMinutes = 8 * 60 + 45,
+            daysOfWeekMask = com.example.fixeditair.service.AlarmTimeCalculator.DAYS_WEEKENDS,
+            snoozeMinutes = 10,
+            fallbackToPhone = true,
+            isEnabled = true
+        ),
+        AlarmRule(
+            id = 3,
+            label = "Gym Reminder",
+            timeMinutes = 17 * 60 + 30,
+            daysOfWeekMask = com.example.fixeditair.service.AlarmTimeCalculator.DAYS_WEEKDAYS,
+            snoozeMinutes = 5,
+            fallbackToPhone = false,
+            isEnabled = false
+        )
+    )
+)
+
 @Composable
-fun MainAppContentPreview() {
+private fun PlayStorePreviewHost(initialRoute: AppRoute) {
     FixedItAirTheme {
         MainAppContent(
-            state = MainUiState(
-                masterToggleEnabled = true,
-                hasBluetoothPermissions = true,
-                isNotificationListenerGranted = true,
-                targetDeviceName = "Fitbit Air 2",
-                targetDeviceAddress = "00:11:22:33:44:55",
-                connectionState = BleConnectionState.Connected,
-                alertPatterns = listOf(
-                    AlertPattern(id = 1, packageName = "com.google.android.gm", appName = "Gmail", patternName = "Triple Pulse", vibrationBytesHex = "011400")
-                ),
-                quietHoursRules = listOf(
-                    QuietHoursRule(id = 1, startTimeMinutes = 22 * 60, endTimeMinutes = 7 * 60)
-                ),
-                alarmRules = listOf(
-                    AlarmRule(id = 1, label = "Morning", timeMinutes = 7 * 60)
-                )
-            ),
+            state = samplePlayStoreUiState(),
+            initialRoute = initialRoute,
             onToggleMasterSwitch = {},
             onOpenNotificationSettings = {},
             onOpenExactAlarmSettings = {},
@@ -577,4 +641,28 @@ fun MainAppContentPreview() {
             onClearSnackbarMessage = {}
         )
     }
+}
+
+@Preview(showBackground = true, widthDp = 412, heightDp = 732)
+@Composable
+fun MainAppContentPreview() {
+    PlayStorePreviewHost(AppRoute.Dashboard)
+}
+
+@Preview(showBackground = true, widthDp = 412, heightDp = 732)
+@Composable
+fun MainAppAlertsPreview() {
+    PlayStorePreviewHost(AppRoute.AlertPatterns)
+}
+
+@Preview(showBackground = true, widthDp = 412, heightDp = 732)
+@Composable
+fun MainAppAlarmsPreview() {
+    PlayStorePreviewHost(AppRoute.Alarms)
+}
+
+@Preview(showBackground = true, widthDp = 412, heightDp = 732)
+@Composable
+fun MainAppQuietHoursPreview() {
+    PlayStorePreviewHost(AppRoute.QuietHours)
 }
